@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/* ============================================
+   KMH Brand System — Design Tokens
+   Tailwind CSS v4 @theme configuration
+   ============================================ */
+
+:root {
+  /* Brand Palette */
+  --kmh-navy: #1C244B;
+  --kmh-navy-light: #2A3566;
+  --kmh-navy-dark: #141A38;
+  --kmh-amber: #EDB54E;
+  --kmh-amber-light: #F2C97A;
+  --kmh-amber-dark: #D49A2E;
+
+  /* Neutrals */
+  --kmh-slate-900: #0F172A;
+  --kmh-slate-700: #334155;
+  --kmh-slate-500: #64748B;
+  --kmh-slate-400: #94A3B8;
+  --kmh-slate-300: #CBD5E1;
+  --kmh-slate-200: #E2E8F0;
+  --kmh-slate-100: #F1F5F9;
+  --kmh-slate-50: #F8FAFC;
+  --kmh-white: #FFFFFF;
+
+  /* Semantic */
+  --kmh-success: #16A34A;
+  --kmh-error: #DC2626;
+  --kmh-info: #2563EB;
+
+  /* Backgrounds */
+  --background: var(--kmh-white);
+  --foreground: var(--kmh-slate-700);
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-24: 6rem;     /* 96px */
+  --space-32: 8rem;     /* 128px */
+}
+
+@theme inline {
+  /* Colours */
+  --color-navy: var(--kmh-navy);
+  --color-navy-light: var(--kmh-navy-light);
+  --color-navy-dark: var(--kmh-navy-dark);
+  --color-amber: var(--kmh-amber);
+  --color-amber-light: var(--kmh-amber-light);
+  --color-amber-dark: var(--kmh-amber-dark);
+  --color-slate-900: var(--kmh-slate-900);
+  --color-slate-700: var(--kmh-slate-700);
+  --color-slate-500: var(--kmh-slate-500);
+  --color-slate-400: var(--kmh-slate-400);
+  --color-slate-300: var(--kmh-slate-300);
+  --color-slate-200: var(--kmh-slate-200);
+  --color-slate-100: var(--kmh-slate-100);
+  --color-slate-50: var(--kmh-slate-50);
+  --color-success: var(--kmh-success);
+  --color-error: var(--kmh-error);
+  --color-info: var(--kmh-info);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Fonts */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* Fluid Typography */
+  --text-display: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-h1: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+  --text-h2: clamp(1.5rem, 1.125rem + 1vw, 2rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-h4: clamp(1.125rem, 1rem + 0.25vw, 1.25rem);
+  --text-body: clamp(1rem, 0.95rem + 0.15vw, 1.125rem);
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter, system-ui), -apple-system, sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   Prose — Long-form content styling
+   ============================================ */
+
+.prose {
+  max-width: 65ch;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: var(--kmh-navy);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.prose h1 { font-size: var(--text-h1); margin-top: 0; margin-bottom: 1.5rem; }
+.prose h2 { font-size: var(--text-h2); margin-top: 3rem; margin-bottom: 1rem; }
+.prose h3 { font-size: var(--text-h3); margin-top: 2rem; margin-bottom: 0.75rem; }
+.prose h4 { font-size: var(--text-h4); margin-top: 1.5rem; margin-bottom: 0.5rem; }
+
+.prose p {
+  margin-bottom: 1.25rem;
+}
+
+.prose ul,
+.prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+}
+
+.prose a {
+  color: var(--kmh-navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.15s ease;
+}
+
+.prose a:hover {
+  color: var(--kmh-amber-dark);
+}
+
+.prose strong {
+  color: var(--kmh-navy);
+  font-weight: 600;
+}
+
+/* ============================================
+   Focus & Accessibility
+   ============================================ */
+
+*:focus-visible {
+  outline: 2px solid var(--kmh-amber);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   Touch targets — 44x44px minimum
+   ============================================ */
+
+@media (pointer: coarse) {
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+  }
+
+  a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
