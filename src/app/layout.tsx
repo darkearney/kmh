@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { Header } from "@/components/layout";
 import "./globals.css";
 
-import { Inter, JetBrains_Mono } from "next/font/google";
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"], display: "swap" });
+// NOTE: On your local machine, replace this block with:
+//
+//   import { Inter, JetBrains_Mono } from "next/font/google";
+//   const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+//   const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"], display: "swap" });
+//
+// Then add `${inter.variable} ${jetbrainsMono.variable}` to the <html> className.
+// Google Fonts auto-downloads and self-hosts the font files at build time.
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -33,8 +39,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} h-full`}>
-      <body className="min-h-full flex flex-col antialiased">{children}</body>
+    <html lang="en" className="h-full">
+      <body className="min-h-full flex flex-col antialiased">
+        <Header />
+        <main className="flex-1">{children}</main>
+      </body>
     </html>
   );
 }
