@@ -1,12 +1,5 @@
-import {
-  Button,
-  Card,
-  Badge,
-  Container,
-  SectionWrapper,
-  Heading,
-  Breadcrumb,
-} from "@/components/ui";
+import { Hero } from "@/components/sections";
+import { SectionWrapper, Heading, Card, Badge, Button, Container } from "@/components/ui";
 import { getOrganizationSchema, getLocalBusinessSchema } from "@/lib/metadata";
 
 export default function Home() {
@@ -26,44 +19,22 @@ export default function Home() {
         }}
       />
 
-      {/* Hero — Phase 3 will build this properly */}
-      <SectionWrapper background="navy" padding="lg">
-        <div className="text-center">
-          <Heading level={1} align="center" className="text-white [&_h1]:text-white">
-            Cement Silos &amp; Batching Plant Systems
-          </Heading>
-          <p className="mt-6 text-lg text-slate-300 max-w-2xl mx-auto">
-            Designed, fabricated &amp; installed across Ireland and the UK.
-            30+ years of engineering expertise.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="accent" size="lg" as="a" href="/contact">
-              Get a Quote
-            </Button>
-            <Button
-              variant="secondary"
-              size="lg"
-              as="a"
-              href="/cement-silos"
-              className="border-white text-white hover:bg-white hover:text-navy"
-            >
-              Explore Our Silos
-            </Button>
-          </div>
-        </div>
-      </SectionWrapper>
+      {/* Hero */}
+      <Hero
+        title="Cement Silos & Batching Plant Systems"
+        highlight="Designed. Fabricated. Installed."
+        subtitle="Engineering bulk storage and material handling solutions for concrete, quarrying and construction operations across Ireland and the UK."
+        primaryCta={{ label: "Get a Quote", href: "/contact" }}
+        secondaryCta={{ label: "Explore Our Silos", href: "/cement-silos" }}
+        trustIndicators={[
+          "30+ years in operation",
+          "CE certified fabrication",
+          "Full design-to-installation service",
+          "Official MIX srl spare parts agent",
+        ]}
+      />
 
-      {/* Trust indicators */}
-      <SectionWrapper background="white" padding="sm">
-        <div className="flex flex-wrap justify-center gap-4 md:gap-8">
-          <Badge variant="navy" size="md">30+ Years</Badge>
-          <Badge variant="navy" size="md">CE Certified</Badge>
-          <Badge variant="navy" size="md">Full Installation</Badge>
-          <Badge variant="amber" size="md">Official MIX srl Agent</Badge>
-        </div>
-      </SectionWrapper>
-
-      {/* What We Build — Phase 3 */}
+      {/* What We Build */}
       <SectionWrapper background="light" padding="md">
         <Heading level={2} align="center" eyebrow="What We Build">
           Engineered for Performance
@@ -97,7 +68,7 @@ export default function Home() {
               </h3>
               <p className="mt-2 text-sm text-slate-500">{item.desc}</p>
               <span className="mt-4 inline-flex items-center text-sm font-medium text-navy group-hover:text-amber-dark transition-colors">
-                Learn more →
+                {"Learn more →"}
               </span>
             </Card>
           ))}
@@ -109,7 +80,7 @@ export default function Home() {
         <div className="lg:flex lg:items-center lg:gap-16">
           <div className="lg:w-1/2">
             <Heading level={2} eyebrow="Spare Parts & Aftercare">
-              Official MIX srl Agent — UK &amp; Ireland
+              {"Official MIX srl Agent — UK & Ireland"}
             </Heading>
             <p className="mt-4 text-slate-500">
               Silo valves, filters, monitoring instruments, aeration systems and
@@ -121,8 +92,7 @@ export default function Home() {
             </Button>
           </div>
           <div className="mt-8 lg:mt-0 lg:w-1/2">
-            {/* Placeholder for spare parts image/collection grid */}
-            <div className="bg-slate-100 rounded-lg h-64 flex items-center justify-center text-slate-400">
+            <div className="bg-slate-100 rounded-lg h-64 flex items-center justify-center text-slate-400 text-sm">
               Spare parts collection preview — Phase 9
             </div>
           </div>
@@ -132,7 +102,7 @@ export default function Home() {
       {/* CTA band */}
       <SectionWrapper background="navy" padding="md">
         <div className="text-center">
-          <Heading level={2} align="center" className="text-white [&_h2]:text-white">
+          <Heading level={2} align="center" className="[&_h2]:text-white">
             Need a Silo or Batching Plant Quote?
           </Heading>
           <p className="mt-4 text-slate-300 max-w-xl mx-auto">
@@ -144,20 +114,6 @@ export default function Home() {
           </Button>
         </div>
       </SectionWrapper>
-
-      {/* Breadcrumb demo — normally used on inner pages */}
-      <Container className="py-4">
-        <p className="text-xs text-slate-400">
-          Component demo — Breadcrumb (used on inner pages):
-        </p>
-        <Breadcrumb
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Storage Silos", href: "/cement-silos" },
-            { label: "Vertical Cement Silos" },
-          ]}
-        />
-      </Container>
     </>
   );
 }
