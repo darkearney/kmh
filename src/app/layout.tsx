@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/layout";
+import { Header, Footer } from "@/components/layout";
 import "./globals.css";
 
 // NOTE: On your local machine, replace this block with:
@@ -43,6 +43,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col antialiased">
         <Header />
         <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );
