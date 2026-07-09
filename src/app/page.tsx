@@ -1,4 +1,4 @@
-import { Hero, HowWeWork, FeaturedProject, ResourcesPreview } from "@/components/sections";
+import { Hero, HowWeWork, FeaturedProject, ResourcesPreview, CtaBand } from "@/components/sections";
 import { SectionWrapper, Heading, Card, Badge, Button, Container } from "@/components/ui";
 import { getOrganizationSchema, getLocalBusinessSchema } from "@/lib/metadata";
 
@@ -143,20 +143,10 @@ export default function Home() {
       </SectionWrapper>
 
       {/* CTA band */}
-      <SectionWrapper background="navy" padding="md">
-        <div className="text-center">
-          <Heading level={2} align="center" className="[&_h2]:text-white">
-            Need a Silo or Batching Plant Quote?
-          </Heading>
-          <p className="mt-4 text-slate-300 max-w-xl mx-auto">
-            Tell us about your requirements and our engineering team will come
-            back to you within 24 hours.
-          </p>
-          <Button variant="accent" size="lg" as="a" href="/contact" className="mt-8">
-            Request a Quote
-          </Button>
-        </div>
-      </SectionWrapper>
+      <CtaBand
+        heading="Need a Silo or Batching Plant Quote?"
+        subtitle="Tell us about your requirements and our engineering team will come back to you within 24 hours."
+      />
     </>
   );
 }
