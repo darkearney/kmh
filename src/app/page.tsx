@@ -1,4 +1,4 @@
-import { Hero } from "@/components/sections";
+import { Hero, HowWeWork, FeaturedProject, ResourcesPreview } from "@/components/sections";
 import { SectionWrapper, Heading, Card, Badge, Button, Container } from "@/components/ui";
 import { getOrganizationSchema, getLocalBusinessSchema } from "@/lib/metadata";
 
@@ -74,6 +74,49 @@ export default function Home() {
           ))}
         </div>
       </SectionWrapper>
+
+      {/* How We Work */}
+      <HowWeWork />
+
+      {/* Featured Project */}
+      <FeaturedProject
+        clientName="Featured Project"
+        location="Ireland"
+        summary="Full design, fabrication and installation of cement storage silos and batching plant integration. Delivered turnkey with commissioning and operator handover."
+        products={[
+          "Cement silos",
+          "Screw conveyors",
+          "Silo protection systems",
+          "Steelwork & platforms",
+        ]}
+      />
+
+      {/* Resources */}
+      <ResourcesPreview
+        resources={[
+          {
+            title: "Cement Silo Dust Control: Regulations, Standards & Compliance",
+            excerpt: "What the regulations require, what equipment a compliant silo installation should have, and how to assess your current setup.",
+            href: "/resources/cement-silo-dust-control-regulations",
+            topicTag: "Safety & Compliance",
+            date: "2026-05-08",
+          },
+          {
+            title: "The Anatomy of a High-Performance Bulk Storage Silo",
+            excerpt: "A complete guide to the components, materials and engineering decisions that determine silo performance and service life.",
+            href: "/resources/bulk-storage-silo-guide",
+            topicTag: "Technical Guide",
+            date: "2026-04-17",
+          },
+          {
+            title: "Cement Silo Maintenance & Inspection",
+            excerpt: "A practical guide to scheduled inspections, common failure points, and preventative maintenance for cement storage silos.",
+            href: "/resources/cement-silo-maintenance-inspection",
+            topicTag: "Maintenance",
+            date: "2026-03-10",
+          },
+        ]}
+      />
 
       {/* Spare Parts */}
       <SectionWrapper background="white" padding="md">
