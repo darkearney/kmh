@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { HoneypotField, ConsentCheckbox } from "@/components/forms";
 
 export default function SidebarEmailSignup() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -19,6 +20,7 @@ export default function SidebarEmailSignup() {
         body: JSON.stringify({
           email: formData.get("email"),
           type: "resource-signup",
+          website: formData.get("website"),
         }),
       });
 
@@ -51,6 +53,7 @@ export default function SidebarEmailSignup() {
         New articles on silo maintenance, compliance, and best practice — delivered when published.
       </p>
       <form onSubmit={handleSubmit} className="mt-4 space-y-2">
+        <HoneypotField />
         <label htmlFor="sidebar-email" className="sr-only">Email address</label>
         <input
           id="sidebar-email"
@@ -60,6 +63,7 @@ export default function SidebarEmailSignup() {
           placeholder="Your email address"
           className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber focus:ring-1 focus:ring-amber transition-colors duration-150"
         />
+        <ConsentCheckbox id="sidebar-consent" variant="dark" />
         <button
           type="submit"
           disabled={status === "submitting"}

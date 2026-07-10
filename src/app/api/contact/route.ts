@@ -1,28 +1,133 @@
 import { NextRequest, NextResponse } from "next/server";
+import { submitToHubSpot } from "@/lib/hubspot";
 
 /**
- * Contact / Callback form handler
+ * Unified contact form handler
  *
- * For now, this logs the submission and returns success.
- * Phase 7 (feature/hubspot-integration) will wire this
- * to the HubSpot Forms API.
+ * All forms include a honeypot field ("website"). If it has a value,
+ * the submission is silently discarded (bots fill hidden fields,
+ * humans don't see them).
+ *
+ * Valid submissions are forwarded to HubSpot via the Forms API.
  */
+
+interface ContactSubmission {
+  name?: string;
+  company?: string;
+  email?: string;
+  phone?: string;
+  enquiryType?: string;
+  message?: string;
+  type: string;
+  website?: string; // honeypot
+}
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { name, phone, type } = body;
+    const body: ContactSubmission = await request.json();
+    const { type } = body;
 
-    if (!name || !phone) {
-      return NextResponse.json(
-        { message: "Name and phone are required" },
-        { status: 400 }
-      );
+    // Honeypot check — if the hidden "website" field has a value, it's a bot
+    if (body.website) {
+      // Return success so bots think it worked, but do nothing
+      return NextResponse.json({
+        success: true,
+        message: "Submission received",
+      });
     }
 
-    // TODO: Phase 7 — submit to HubSpot Forms API
-    // For now, log to console during development
-    console.log(`[${type || "contact"}] New submission:`, { name, phone });
+    // Validate based on submission type
+    switch (type) {
+      case "contact-page":
+        if (!body.name || !body.email || !body.enquiryType || !body.message) {
+          return NextResponse.json(
+            { message: "Name, email, enquiry type, and message are required" },
+            { status: 400 }
+          );
+        }
+        break;
+
+      case "callback":
+        if (!body.name || !body.phone) {
+          return NextResponse.json(
+            { message: "Name and phone are required" },
+            { status: 400 }
+          );
+        }
+        break;
+
+      case "homepage-quote":
+        if (!body.name || !body.email || !body.message) {
+          return NextResponse.json(
+            { message: "Name, email, and message are required" },
+            { status: 400 }
+          );
+        }
+        break;
+
+      case "resource-signup":
+        if (!body.email) {
+          return NextResponse.json(
+            { message: "Email is required" },
+            { status: 400 }
+          );
+        }
+        break;
+
+      default:
+        if (!body.name && !body.email && !body.phone) {
+          return NextResponse.json(
+            { message: "At least one contact method is required" },
+            { status: 400 }
+          );
+        }
+    }
+
+    // Build HubSpot field map based on submission type
+    const hubspotFields = [
+      { name: "firstname", value: body.name || "" },
+      { name: "email", value: body.email || "" },
+      { name: "phone", value: body.phone || "" },
+      { name: "company", value: body.company || "" },
+      { name: "message", value: body.message || "" },
+    ];
+
+    if (body.enquiryType) {
+      hubspotFields.push({
+        name: "enquiry_type",
+        value: body.enquiryType,
+      });
+    }
+
+    // Get page info from referer header
+    const referer = request.headers.get("referer") || "";
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+
+    // Submit to HubSpot
+    const hubspotResult = await submitToHubSpot({
+      type,
+      fields: hubspotFields,
+      pageUri: referer,
+      pageName: `KMH Website — ${type}`,
+      ipAddress: ip,
+    });
+
+    if (!hubspotResult.success) {
+      console.error("[Contact] HubSpot submission failed:", hubspotResult.error);
+      // Still log locally as fallback
+      console.log(`[${type}] Fallback local log:`, body);
+    }
+
+    // Always log locally as backup
+    console.log(`[${type}] Submission:`, {
+      name: body.name,
+      email: body.email,
+      phone: body.phone,
+      company: body.company,
+      enquiryType: body.enquiryType,
+      type,
+      hubspot: hubspotResult.success ? "sent" : "failed",
+    });
 
     return NextResponse.json({
       success: true,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { HoneypotField, ConsentCheckbox } from "@/components/forms";
 
 export default function CtaInlineForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -21,6 +22,7 @@ export default function CtaInlineForm() {
           email: formData.get("email"),
           message: formData.get("message"),
           type: "homepage-quote",
+          website: formData.get("website"),
         }),
       });
 
@@ -46,6 +48,7 @@ export default function CtaInlineForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
+      <HoneypotField />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label htmlFor="cta-name" className="sr-only">Your name</label>
@@ -81,6 +84,7 @@ export default function CtaInlineForm() {
           className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber focus:ring-1 focus:ring-amber transition-colors duration-150 resize-none"
         />
       </div>
+      <ConsentCheckbox id="cta-consent" variant="dark" />
       <button
         type="submit"
         disabled={status === "submitting"}

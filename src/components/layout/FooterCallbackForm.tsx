@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { HoneypotField, ConsentCheckbox } from "@/components/forms";
 
 export default function FooterCallbackForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -20,6 +21,7 @@ export default function FooterCallbackForm() {
           name: formData.get("name"),
           phone: formData.get("phone"),
           type: "callback",
+          website: formData.get("website"),
         }),
       });
 
@@ -45,6 +47,7 @@ export default function FooterCallbackForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
+      <HoneypotField />
       <div>
         <label htmlFor="footer-name" className="sr-only">
           Your name
@@ -71,6 +74,7 @@ export default function FooterCallbackForm() {
           className="w-full px-3 py-2.5 bg-white/5 border border-white/10 rounded-lg text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber focus:ring-1 focus:ring-amber transition-colors duration-150"
         />
       </div>
+      <ConsentCheckbox id="footer-consent" variant="dark" />
       <button
         type="submit"
         disabled={status === "submitting"}
