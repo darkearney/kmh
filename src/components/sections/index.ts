@@ -3,3 +3,7 @@ export { default as HowWeWork } from "./HowWeWork";
 export { default as FeaturedProject } from "./FeaturedProject";
 export { default as ResourcesPreview } from "./ResourcesPreview";
 export { default as CtaBand } from "./CtaBand";
+export { default as FAQAccordion } from "./FAQAccordion";
+export { default as SpecTable } from "./SpecTable";
+export { default as TypeCardsGrid } from "./TypeCardsGrid";
+export { default as AlternatingRows } from "./AlternatingRows";
