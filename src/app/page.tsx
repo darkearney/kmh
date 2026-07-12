@@ -135,8 +135,21 @@ export default function Home() {
             </Button>
           </div>
           <div className="mt-8 lg:mt-0 lg:w-1/2">
-            <div className="bg-slate-100 rounded-lg h-64 flex items-center justify-center text-slate-400 text-sm">
-              Spare parts collection preview — Phase 9
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { label: "Silo Valves", href: "/spares/silo-valves" },
+                { label: "Filters", href: "/spares/filters" },
+                { label: "Monitoring", href: "/spares/monitoring-instrumentation" },
+                { label: "Aeration", href: "/spares/mixers-aeration" },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-sm font-medium text-navy hover:border-amber/50 hover:bg-amber/5 transition-all duration-200 text-center"
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
           </div>
         </div>
