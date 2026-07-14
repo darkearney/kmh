@@ -7,11 +7,13 @@ import { useState } from "react";
 interface ProductCardProps {
   product: ShopifyProduct;
   layout?: "grid" | "featured";
+  collectionSlug?: string;
 }
 
 export default function ProductCard({
   product,
   layout = "grid",
+  collectionSlug,
 }: ProductCardProps) {
   const { addToCart, isLoading } = useCart();
   const [adding, setAdding] = useState(false);
@@ -108,7 +110,7 @@ export default function ProductCard({
           No image
         </div>
       )}
-      <h3 className="text-sm font-semibold text-navy">
+      <h3 className="text-sm font-semibold text-navy group-hover:text-amber-dark transition-colors">
         {product.title}
       </h3>
       {product.vendor && (
@@ -123,13 +125,20 @@ export default function ProductCard({
           excl. VAT
         </span>
       </p>
-      <button
-        onClick={handleAddToCart}
-        disabled={!product.availableForSale || adding || isLoading}
-        className="mt-3 w-full px-4 py-2 bg-navy text-white text-sm font-medium rounded-lg hover:bg-navy-light active:bg-navy-dark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
-      >
-        {adding ? "Adding..." : product.availableForSale ? "Add to Cart" : "Out of Stock"}
-      </button>
+      <div className="mt-3 flex flex-col gap-2">
+        <button
+          onClick={handleAddToCart}
+          disabled={!product.availableForSale || adding || isLoading}
+          className="w-full px-4 py-2 bg-navy text-white text-sm font-medium rounded-lg hover:bg-navy-light active:bg-navy-dark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
+        >
+          {adding ? "Adding..." : product.availableForSale ? "Add to Cart" : "Out of Stock"}
+        </button>
+        {collectionSlug && (
+          <a href={"/spares/" + collectionSlug + "/" + product.handle} className="w-full px-4 py-2 text-center text-sm font-medium text-slate-600 border border-slate-200 rounded-lg hover:border-navy hover:text-navy transition-colors duration-150">
+            View Details
+          </a>
+        )}
+      </div>
     </div>
   );
 }

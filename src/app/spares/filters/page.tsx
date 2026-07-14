@@ -53,7 +53,7 @@ export default async function FiltersPage() {
           {products.length > 0 ? (
             <>
               {/* Featured product */}
-              {featured && <ProductCard product={featured} layout="featured" />}
+              {featured && <ProductCard product={featured} layout="featured" collectionSlug="filters" />}
 
               {/* Remaining products */}
               {rest.length > 0 && (
@@ -63,7 +63,7 @@ export default async function FiltersPage() {
                   </Heading>
                   <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {rest.map((product) => (
-                      <ProductCard key={product.id} product={product} />
+                      <ProductCard key={product.id} product={product} collectionSlug="filters" />
                     ))}
                   </div>
                 </>

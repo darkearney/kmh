@@ -52,7 +52,7 @@ const meta = collectionMeta["silo-filling-conveying"];
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {products.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                  <ProductCard key={product.id} product={product} collectionSlug="silo-filling-conveying" />
                 ))}
               </div>
               <p className="mt-6 text-xs text-slate-400">
