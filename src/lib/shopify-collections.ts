@@ -13,7 +13,7 @@ export const collectionHandleMap: Record<string, string> = {
   "silo-valves": "silo-valves",
   "filters": "filters",
   "silo-monitoring": "silo-monitoring",
-  "mixers-aeration": "mixers-aeration",
+  "mixers-aeration": ["mixers", "aeration"],
   "silo-filling-conveying": "silo-filling-conveying",
 };
 

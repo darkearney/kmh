@@ -22,7 +22,7 @@ const SHOPIFY_TOKEN =
 
 const STOREFRONT_URL = `https://${SHOPIFY_DOMAIN}/api/2024-10/graphql.json`;
 
-// Default revalidation — products don't change as often as content
+// Defaul t revalidation — products don't change as often as content
 export const SHOPIFY_REVALIDATE = 300; // 5 minutes
 
 /**
@@ -238,47 +238,212 @@ export async function getCollections() {
 }
 
 // ============================================
-// Cart / Checkout (client-side operations)
+// Cart API (replaces deprecated Checkout API)
 // ============================================
 
+const CART_FRAGMENT = `
+  fragment CartFields on Cart {
+    id
+    checkoutUrl
+    totalQuantity
+    cost {
+      totalAmount {
+        amount
+        currencyCode
+      }
+      subtotalAmount {
+        amount
+        currencyCode
+      }
+    }
+    lines(first: 50) {
+      edges {
+        node {
+          id
+          quantity
+          merchandise {
+            ... on ProductVariant {
+              id
+              title
+              price {
+                amount
+                currencyCode
+              }
+              product {
+                title
+                handle
+                images(first: 1) {
+                  edges {
+                    node {
+                      url
+                      altText
+                      width
+                      height
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
 /**
- * Create a new checkout
+ * Create a new cart
  */
-export async function createCheckout(
-  lineItems: { variantId: string; quantity: number }[]
+export async function cartCreate(
+  lines: { merchandiseId: string; quantity: number }[]
 ) {
   const data = await shopifyFetch<{
-    checkoutCreate: {
-      checkout: { id: string; webUrl: string };
-      checkoutUserErrors: { message: string }[];
-    };
+    cartCreate: { cart: ShopifyCart; userErrors: { message: string }[] };
   }>(
     `
-    mutation CheckoutCreate($lineItems: [CheckoutLineItemInput!]!) {
-      checkoutCreate(input: { lineItems: $lineItems }) {
-        checkout {
-          id
-          webUrl
+    ${CART_FRAGMENT}
+    mutation CartCreate($lines: [CartLineInput!]!) {
+      cartCreate(input: { lines: $lines }) {
+        cart {
+          ...CartFields
         }
-        checkoutUserErrors {
+        userErrors {
           message
         }
       }
     }
     `,
-    { lineItems },
-    0 // no cache for mutations
+    { lines },
+    0
   );
 
-  if (data.checkoutCreate.checkoutUserErrors.length > 0) {
-    throw new Error(
-      data.checkoutCreate.checkoutUserErrors
-        .map((e) => e.message)
-        .join(", ")
-    );
+  if (data.cartCreate.userErrors.length > 0) {
+    throw new Error(data.cartCreate.userErrors.map((e) => e.message).join(", "));
   }
 
-  return data.checkoutCreate.checkout;
+  return data.cartCreate.cart;
+}
+
+/**
+ * Add lines to an existing cart
+ */
+export async function cartLinesAdd(
+  cartId: string,
+  lines: { merchandiseId: string; quantity: number }[]
+) {
+  const data = await shopifyFetch<{
+    cartLinesAdd: { cart: ShopifyCart; userErrors: { message: string }[] };
+  }>(
+    `
+    ${CART_FRAGMENT}
+    mutation CartLinesAdd($cartId: ID!, $lines: [CartLineInput!]!) {
+      cartLinesAdd(cartId: $cartId, lines: $lines) {
+        cart {
+          ...CartFields
+        }
+        userErrors {
+          message
+        }
+      }
+    }
+    `,
+    { cartId, lines },
+    0
+  );
+
+  if (data.cartLinesAdd.userErrors.length > 0) {
+    throw new Error(data.cartLinesAdd.userErrors.map((e) => e.message).join(", "));
+  }
+
+  return data.cartLinesAdd.cart;
+}
+
+/**
+ * Update line quantities in a cart
+ */
+export async function cartLinesUpdate(
+  cartId: string,
+  lines: { id: string; quantity: number }[]
+) {
+  const data = await shopifyFetch<{
+    cartLinesUpdate: { cart: ShopifyCart; userErrors: { message: string }[] };
+  }>(
+    `
+    ${CART_FRAGMENT}
+    mutation CartLinesUpdate($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
+      cartLinesUpdate(cartId: $cartId, lines: $lines) {
+        cart {
+          ...CartFields
+        }
+        userErrors {
+          message
+        }
+      }
+    }
+    `,
+    { cartId, lines },
+    0
+  );
+
+  if (data.cartLinesUpdate.userErrors.length > 0) {
+    throw new Error(data.cartLinesUpdate.userErrors.map((e) => e.message).join(", "));
+  }
+
+  return data.cartLinesUpdate.cart;
+}
+
+/**
+ * Remove lines from a cart
+ */
+export async function cartLinesRemove(
+  cartId: string,
+  lineIds: string[]
+) {
+  const data = await shopifyFetch<{
+    cartLinesRemove: { cart: ShopifyCart; userErrors: { message: string }[] };
+  }>(
+    `
+    ${CART_FRAGMENT}
+    mutation CartLinesRemove($cartId: ID!, $lineIds: [ID!]!) {
+      cartLinesRemove(cartId: $cartId, lineIds: $lineIds) {
+        cart {
+          ...CartFields
+        }
+        userErrors {
+          message
+        }
+      }
+    }
+    `,
+    { cartId, lineIds },
+    0
+  );
+
+  if (data.cartLinesRemove.userErrors.length > 0) {
+    throw new Error(data.cartLinesRemove.userErrors.map((e) => e.message).join(", "));
+  }
+
+  return data.cartLinesRemove.cart;
+}
+
+/**
+ * Fetch an existing cart by ID
+ */
+export async function cartGet(cartId: string) {
+  const data = await shopifyFetch<{ cart: ShopifyCart | null }>(
+    `
+    ${CART_FRAGMENT}
+    query CartGet($cartId: ID!) {
+      cart(id: $cartId) {
+        ...CartFields
+      }
+    }
+    `,
+    { cartId },
+    0
+  );
+
+  return data.cart;
 }
 
 // ============================================
@@ -354,4 +519,38 @@ export interface ShopifyVariant {
     name: string;
     value: string;
   }[];
+}
+
+export interface ShopifyCart {
+  id: string;
+  checkoutUrl: string;
+  totalQuantity: number;
+  cost: {
+    totalAmount: ShopifyMoney;
+    subtotalAmount: ShopifyMoney;
+  };
+  lines: {
+    edges: {
+      node: ShopifyCartLine;
+    }[];
+  };
+}
+
+export interface ShopifyCartLine {
+  id: string;
+  quantity: number;
+  merchandise: {
+    id: string;
+    title: string;
+    price: ShopifyMoney;
+    product: {
+      title: string;
+      handle: string;
+      images: {
+        edges: {
+          node: ShopifyImage;
+        }[];
+      };
+    };
+  };
 }

@@ -1,4 +1,8 @@
+"use client";
+
 import type { ShopifyProduct } from "@/lib/shopify";
+import { useCart } from "@/components/cart";
+import { useState } from "react";
 
 interface ProductCardProps {
   product: ShopifyProduct;
@@ -9,12 +13,24 @@ export default function ProductCard({
   product,
   layout = "grid",
 }: ProductCardProps) {
+  const { addToCart, isLoading } = useCart();
+  const [adding, setAdding] = useState(false);
+
   const image = product.images.edges[0]?.node;
   const price = product.priceRange.minVariantPrice;
   const formattedPrice = new Intl.NumberFormat("en-IE", {
     style: "currency",
     currency: price.currencyCode,
   }).format(parseFloat(price.amount));
+
+  const firstVariant = product.variants.edges[0]?.node;
+
+  async function handleAddToCart() {
+    if (!firstVariant || !product.availableForSale) return;
+    setAdding(true);
+    await addToCart(firstVariant.id);
+    setAdding(false);
+  }
 
   if (layout === "featured") {
     return (
@@ -65,26 +81,20 @@ export default function ProductCard({
               ))}
             </div>
           )}
-        <a 
-            href={`https://kmhspares.com/products/${product.handle}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center px-5 py-2.5 bg-amber text-navy text-sm font-semibold rounded-lg hover:bg-amber-light transition-colors duration-150"
+          <button
+            onClick={handleAddToCart}
+            disabled={!product.availableForSale || adding || isLoading}
+            className="mt-6 inline-flex items-center px-5 py-2.5 bg-amber text-navy text-sm font-semibold rounded-lg hover:bg-amber-light active:bg-amber-dark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
           >
-            View on KMH Spares
-          </a>
+            {adding ? "Adding..." : product.availableForSale ? "Add to Cart" : "Out of Stock"}
+          </button>
         </div>
       </div>
     );
   }
 
   return (
-    
-    <a  href={`https://kmhspares.com/products/${product.handle}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group bg-white border border-slate-200 rounded-lg p-5 hover:border-amber/50 hover:shadow-sm transition-all duration-200 block"
-    >
+    <div className="group bg-white border border-slate-200 rounded-lg p-5 hover:border-amber/50 hover:shadow-sm transition-all duration-200">
       {image ? (
         <img
           src={image.url}
@@ -98,7 +108,7 @@ export default function ProductCard({
           No image
         </div>
       )}
-      <h3 className="text-sm font-semibold text-navy group-hover:text-amber-dark transition-colors">
+      <h3 className="text-sm font-semibold text-navy">
         {product.title}
       </h3>
       {product.vendor && (
@@ -113,6 +123,13 @@ export default function ProductCard({
           excl. VAT
         </span>
       </p>
-    </a>
+      <button
+        onClick={handleAddToCart}
+        disabled={!product.availableForSale || adding || isLoading}
+        className="mt-3 w-full px-4 py-2 bg-navy text-white text-sm font-medium rounded-lg hover:bg-navy-light active:bg-navy-dark disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
+      >
+        {adding ? "Adding..." : product.availableForSale ? "Add to Cart" : "Out of Stock"}
+      </button>
+    </div>
   );
 }

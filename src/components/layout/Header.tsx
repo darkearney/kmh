@@ -2,6 +2,7 @@ import { navigation } from "@/lib/navigation";
 import DesktopNav from "./DesktopNav";
 import MobileNav from "./MobileNav";
 import { Container } from "@/components/ui";
+import { CartButton } from "@/components/cart";
 
 export default function Header() {
   return (
@@ -31,6 +32,7 @@ export default function Header() {
 
           {/* Right side: CTA + mobile menu toggle */}
           <div className="flex items-center gap-3">
+            <CartButton />
             <a
               href="/contact"
               className="hidden md:inline-flex items-center px-5 py-2.5 bg-amber text-navy text-sm font-semibold rounded-lg hover:bg-amber-light active:bg-amber-dark transition-colors duration-150"
