@@ -18,7 +18,7 @@ export default function Hero({
   trustIndicators,
 }: HeroProps) {
   return (
-    <section className="relative bg-navy overflow-hidden">
+    <section className="relative bg-navy-dark overflow-hidden">
       {/* Subtle background texture */}
       <div className="absolute inset-0 opacity-5">
         <div
