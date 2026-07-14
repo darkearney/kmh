@@ -100,7 +100,7 @@ export const navigation: NavItem[] = [
       },
       {
         label: "Monitoring & Instrumentation",
-        href: "/spares/monitoring-instrumentation",
+        href: "/spares/silo-monitoring",
         description: "Level probes, pressure switches & load cells",
       },
       {

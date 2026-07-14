@@ -26,10 +26,10 @@ const collections = [
     count: "4+ products",
   },
   {
-    title: "Monitoring & Instrumentation",
+    title: "Silo Monitoring & Instrumentation",
     description:
       "Level gauges, pressure relief valves with proximity switches, and silo safety components for overfill protection and compliance.",
-    href: "/spares/monitoring-instrumentation",
+    href: "/spares/silo-monitoring",
     count: "3+ products",
   },
   {
@@ -40,10 +40,10 @@ const collections = [
     count: "2+ products",
   },
   {
-    title: "Fill & Conveying",
+    title: "Silo Filling & Conveying",
     description:
       "Fill pipes, couplings, inspection doors, and conveyor components for silo fill systems and material transfer lines.",
-    href: "/spares/fill-conveying",
+    href: "/spares/silo-filling-conveying",
     count: "6+ products",
   },
 ];
