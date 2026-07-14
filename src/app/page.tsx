@@ -1,23 +1,9 @@
 import { Hero, HowWeWork, FeaturedProject, ResourcesPreview, CtaBand } from "@/components/sections";
 import { SectionWrapper, Heading, Card, Badge, Button, Container } from "@/components/ui";
-import { getOrganizationSchema, getLocalBusinessSchema } from "@/lib/metadata";
 
 export default function Home() {
   return (
     <>
-      {/* JSON-LD Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getOrganizationSchema()),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getLocalBusinessSchema()),
-        }}
-      />
 
       {/* Hero */}
       <Hero

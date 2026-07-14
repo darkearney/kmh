@@ -1,7 +1,29 @@
 import type { Metadata } from "next";
 import { generatePageMeta } from "@/lib/metadata";
 import { Container, Breadcrumb, Heading } from "@/components/ui";
-import { SiloCalculator } from "@/components/tools";
+
+function getCalculatorSchema() {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kearneymaterialhandling.com";
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Silo Capacity Calculator",
+    url: `${siteUrl}/tools/silo-capacity-calculator`,
+    description: "Calculate cement silo storage capacity based on diameter, height, cone angle, and material bulk density.",
+    applicationCategory: "EngineeringApplication",
+    operatingSystem: "Any",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "EUR",
+    },
+    provider: {
+      "@type": "Organization",
+      name: "Kearney Material Handling",
+      url: siteUrl,
+    },
+  };
+}import { SiloCalculator } from "@/components/tools";
 import { FAQAccordion, CtaBand } from "@/components/sections";
 
 export const metadata: Metadata = generatePageMeta({
@@ -14,6 +36,11 @@ export const metadata: Metadata = generatePageMeta({
 export default function SiloCalculatorPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(getCalculatorSchema()) }}
+      />
+
       {/* Header */}
       <section className="bg-navy py-10 md:py-14">
         <Container>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { generatePageMeta } from "@/lib/metadata";
 import { getProductsForSlug } from "@/lib/shopify-helpers";
+import { getProductListSchema } from "@/lib/product-schema";
 import { collectionMeta } from "@/lib/shopify-collections";
 import { Container, Heading, Breadcrumb, Button, ProductCard } from "@/components/ui";
 import { CtaBand } from "@/components/sections";
@@ -18,6 +19,13 @@ export default async function SiloValvesPage() {
 
   return (
     <>
+      {products.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(getProductListSchema(products, "/spares/silo-valves")) }}
+        />
+      )}
+
       {/* Header */}
       <section className="bg-navy py-10 md:py-14">
         <Container>

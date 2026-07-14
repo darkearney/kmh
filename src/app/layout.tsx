@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Header, Footer } from "@/components/layout";
+import { getOrganizationSchema, getLocalBusinessSchema } from "@/lib/metadata";
 import { CartProvider, CartDrawer } from "@/components/cart";
 import "./globals.css";
 
@@ -42,6 +43,18 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body className="min-h-full flex flex-col antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(getOrganizationSchema()),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(getLocalBusinessSchema()),
+          }}
+        />
         <CartProvider>
           <Header />
           <main className="flex-1">{children}</main>
