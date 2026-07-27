@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Header, Footer } from "@/components/layout";
-import { getOrganizationSchema, getLocalBusinessSchema } from "@/lib/metadata";
+import { getOrganizationSchema, getLocalBusinessSchema } from "@kmh/lib/metadata";
 import { CartProvider, CartDrawer } from "@/components/cart";
 import "./globals.css";
 

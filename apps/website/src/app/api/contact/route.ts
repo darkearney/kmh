@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { submitToHubSpot } from "@/lib/hubspot";
+import { submitToHubSpot } from "@kmh/lib/hubspot";
 
 /**
  * Unified contact form handler

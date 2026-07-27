@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { generatePageMeta } from "@/lib/metadata";
+import { generatePageMeta } from "@kmh/lib/metadata";
 import { Container, Heading, Card, Badge } from "@/components/ui";
 import { CtaBand } from "@/components/sections";
 

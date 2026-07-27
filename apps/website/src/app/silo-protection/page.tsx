@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { generatePageMeta } from "@/lib/metadata";
+import { generatePageMeta } from "@kmh/lib/metadata";
 import { PillarPageLayout } from "@/components/layout";
 import {
   AlternatingRows,

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { generatePageMeta } from "@/lib/metadata";
+import { generatePageMeta } from "@kmh/lib/metadata";
 import { Container, Heading, Breadcrumb } from "@/components/ui";
 import { ContactForm } from "@/components/forms";
 

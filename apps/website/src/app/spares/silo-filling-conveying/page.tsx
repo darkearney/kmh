@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { generatePageMeta } from "@/lib/metadata";
+import { generatePageMeta } from "@kmh/lib/metadata";
 import { getProductsForSlug } from "@/lib/shopify-helpers";
 import { getProductListSchema } from "@/lib/product-schema";
 import { collectionMeta } from "@/lib/shopify-collections";

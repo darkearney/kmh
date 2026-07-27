@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  transpilePackages: ["@kmh/ui", "@kmh/lib"],
   // Image optimisation — allow WordPress and Shopify image domains
   images: {
     remotePatterns: [

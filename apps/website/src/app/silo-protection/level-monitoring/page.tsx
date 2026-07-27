@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { generatePageMeta } from "@/lib/metadata";
+import { generatePageMeta } from "@kmh/lib/metadata";
 import { ChildPageLayout } from "@/components/layout";
 import { FAQAccordion } from "@/components/sections";
 import { Heading, Button, Badge } from "@/components/ui";

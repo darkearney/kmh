@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { generatePageMeta, getArticleSchema } from "@/lib/metadata";
+import { generatePageMeta, getArticleSchema } from "@kmh/lib/metadata";
 import { ResourceLayout } from "@/components/layout";
 import { Button } from "@/components/ui";
 
