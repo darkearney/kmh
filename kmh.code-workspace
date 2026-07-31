@@ -1,0 +1,18 @@
+{
+  "folders": [
+    { "name": "🛒 Spares  (kmhspares.com · :3001)", "path": "apps/spares" },
+    { "name": "🏭 Website (kearneymaterialhandling.com · :3000)", "path": "apps/website" },
+    { "name": "📦 Shared packages", "path": "packages" },
+    { "name": "⚙️  Repo root", "path": "." }
+  ],
+  "settings": {
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/.next": true,
+      "**/.turbo": true
+    },
+    "files.exclude": {
+      "**/.turbo": true
+    }
+  }
+}
