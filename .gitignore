@@ -6,3 +6,6 @@ node_modules/
 *.log
 dist/
 build/
+
+# Per-app lockfiles — this monorepo uses a single root lockfile
+apps/*/package-lock.json
