@@ -21,9 +21,12 @@ export async function POST(req: NextRequest) {
   .update(rawBody, "utf8")
   .digest("base64");
 
-console.log("Computed digest:", digest);
-console.log("Received header:", hmacHeader);
-console.log("Secret length:", secret.length);
+console.log("WEBHOOK_DEBUG", JSON.stringify({
+  digest,
+  hmacHeader,
+  secretLength: secret.length,
+  bodyLength: rawBody.length,
+}));
 
 const digestBuffer = Buffer.from(digest);
 const headerBuffer = Buffer.from(hmacHeader);
