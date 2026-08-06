@@ -17,9 +17,13 @@ export async function POST(req: NextRequest) {
   }
 
   const digest = crypto
-    .createHmac("sha256", secret)
-    .update(rawBody, "utf8")
-    .digest("base64");
+  .createHmac("sha256", secret)
+  .update(rawBody, "utf8")
+  .digest("base64");
+
+console.log("Computed digest:", digest);
+console.log("Received header:", hmacHeader);
+console.log("Secret length:", secret.length);
 
 const digestBuffer = Buffer.from(digest);
 const headerBuffer = Buffer.from(hmacHeader);
