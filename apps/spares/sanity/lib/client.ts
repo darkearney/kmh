@@ -1,0 +1,11 @@
+// apps/spares/sanity/lib/client.ts
+
+import { createClient } from "next-sanity";
+import { apiVersion, dataset, projectId } from "../env";
+
+export const client = createClient({
+  projectId,
+  dataset,
+  apiVersion,
+  useCdn: true, // fine for public content like legal pages/FAQs — fast, cached reads
+});

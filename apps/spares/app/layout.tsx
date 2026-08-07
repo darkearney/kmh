@@ -1,5 +1,11 @@
+// apps/spares/app/layout.tsx
+
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { QuoteProvider } from "@/lib/quote/QuoteProvider";
+import { AnnouncementBar } from "@/app/components/layout/AnnouncementBar";
+import { Header } from "@/app/components/layout/Header";
+import { Footer } from "@/app/components/layout/Footer";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,7 +31,14 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body>{children}</body>
+      <body className="flex min-h-screen flex-col">
+        <QuoteProvider>
+          <AnnouncementBar />
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </QuoteProvider>
+      </body>
     </html>
   );
 }

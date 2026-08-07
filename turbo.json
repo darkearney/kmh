@@ -8,7 +8,7 @@
       "outputs": [".next/**", "!.next/cache/**"],
       "env": [
         "SHOPIFY_STORE_DOMAIN",
-        "SHOPIFY_STOREFRONT_API_TOKEN",
+        "SHOPIFY_STOREFRONT_TOKEN",
         "SHOPIFY_WEBHOOK_SECRET",
         "HUBSPOT_PORTAL_ID",
         "HUBSPOT_FORM_GUID_QUOTE"
